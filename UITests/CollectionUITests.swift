@@ -5,6 +5,40 @@ import XCTest
 final class CollectionUITests: XCTestCase {
     override func setUpWithError() throws { continueAfterFailure = false }
 
+    func testWatchRowAndQuickWearHaveSeparateTapAreas() {
+        let app = XCUIApplication()
+        app.launchArguments = [
+            "--uitesting", "--reset-test-store", "--test-photo-preview-fixture",
+            "-AppleLanguages", "(en)", "-AppleLocale", "en_US",
+        ]
+        app.launch()
+
+        let row = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH %@", "watch.")).firstMatch
+        XCTAssertTrue(row.waitForExistence(timeout: 15))
+        let rowPadding = CGVector(dx: 0.8, dy: 0.06)
+        let detail = app.buttons["detail.edit"]
+        let detailWear = app.buttons["wear.today"]
+        row.coordinate(withNormalizedOffset: rowPadding).tap()
+        XCTAssertTrue(detail.waitForExistence(timeout: 5))
+        XCTAssertTrue(detailWear.isEnabled)
+        app.buttons["collection.back"].tap()
+
+        let quickWear = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH %@", "wear.quick.")).firstMatch
+        XCTAssertTrue(quickWear.waitForExistence(timeout: 5))
+        XCTAssertGreaterThanOrEqual(quickWear.frame.width, 60)
+        XCTAssertGreaterThanOrEqual(quickWear.frame.height, 56)
+        XCTAssertTrue(quickWear.isEnabled)
+        quickWear.coordinate(withNormalizedOffset: CGVector(dx: 0.8, dy: 0.2)).tap()
+        let logged = XCTNSPredicateExpectation(predicate: NSPredicate(format: "isEnabled == false"), object: quickWear)
+        wait(for: [logged], timeout: 5)
+        XCTAssertEqual(quickWear.label, "Worn today")
+        XCTAssertFalse(detail.exists)
+
+        row.coordinate(withNormalizedOffset: rowPadding).tap()
+        XCTAssertTrue(detail.waitForExistence(timeout: 5))
+        XCTAssertFalse(detailWear.isEnabled)
+    }
+
     func testCreateEditPersistArchiveRestoreAndDelete() throws {
         let app = XCUIApplication()
         app.launchArguments = ["--uitesting", "--reset-test-store", "-AppleLanguages", "(en)", "-AppleLocale", "en_US"]

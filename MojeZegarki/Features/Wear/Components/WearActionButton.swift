@@ -16,7 +16,10 @@ struct WearActionButton: View {
         } label: {
             if compact {
                 Image(systemName: logged ? "checkmark.circle.fill" : "checkmark.circle")
-                    .font(.title2).frame(width: 44, height: 44)
+                    .font(.title2)
+                    .frame(width: 60)
+                    .frame(minHeight: 56, maxHeight: .infinity)
+                    .contentShape(Rectangle())
             } else {
                 Label(
                     logged ? "Worn today" : "Wearing today",

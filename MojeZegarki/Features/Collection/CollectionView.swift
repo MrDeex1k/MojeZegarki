@@ -60,7 +60,7 @@ struct CollectionView: View {
                     TimelineView(.periodic(from: Date(timeIntervalSince1970: 0), by: 60)) { timeline in
                         TodayWearScope(day: WearDay(timeline.date).key) { loggedIDs in
                             List(visible) { watch in
-                                HStack {
+                                HStack(spacing: 0) {
                                     Button {
                                         selection = WatchRoute(id: watch.id)
                                         compactColumn = .detail
@@ -90,6 +90,11 @@ struct CollectionView: View {
                                                     .foregroundStyle(.secondary)
                                                     .accessibilityHidden(true)
                                             }
+                                            .padding(.leading, 16)
+                                            .padding(.trailing, watch.status == .owned ? 8 : 16)
+                                            .padding(.vertical, 8)
+                                            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
+                                            .contentShape(Rectangle())
                                     }
                                     .buttonStyle(.plain)
                                     .accessibilityAddTraits(selection?.id == watch.id ? .isSelected : [])
@@ -100,6 +105,8 @@ struct CollectionView: View {
                                             sharedLogged: loggedIDs.contains(watch.id))
                                     }
                                 }
+                                .fixedSize(horizontal: false, vertical: true)
+                                .listRowInsets(EdgeInsets())
                                 .listRowBackground(
                                     selection?.id == watch.id && widthClass == .regular
                                         ? Color.accentColor.opacity(0.12) : Color.clear)
