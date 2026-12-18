@@ -11,8 +11,8 @@
     "test:web": "FLASHWRIGHT_SESSION=0 playwright test"
   },
   "devDependencies": {
-    "@e2e-dev/mobile": "0.12.9",
-    "@playwright/test": "npm:flashwright-test@1.64.1-flashwright.12",
-    "e2e": "0.25.0"
+    "@e2e-dev/mobile": "0.13.1",
+    "@playwright/test": "npm:flashwright-test@1.64.1-flashwright.14",
+    "e2e": "0.26.1"
   }
 }
